@@ -124,6 +124,7 @@ abstract class Stage(implicit context: Context) extends LazyLogging {
         "INPUT_PATH" -> s"s3://${context.s3.path}",
         "OUTPUT_PATH" -> s"s3://${context.s3Output.path}",
         "BIOINDEX_PATH" -> s"s3://${context.s3Bioindex.path}",
+        "GENOME_BUILD" -> context.genomeBuild.value,
         "PORTAL_SECRET" -> context.config.get.aws.portal.instance,
         "PORTAL_DB" -> context.portal.secret.get.dbname,
         "JOB_METHOD" -> context.method.getName,
