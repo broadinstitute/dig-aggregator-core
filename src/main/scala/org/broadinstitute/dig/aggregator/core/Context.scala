@@ -2,12 +2,14 @@ package org.broadinstitute.dig.aggregator.core
 
 import org.broadinstitute.dig.aws.Emr
 import org.broadinstitute.dig.aws.S3
-import org.broadinstitute.dig.aws.config.RdsConfig
+import org.broadinstitute.dig.aws.config.{RdsConfig, GenomeBuild}
 
 /** Method execution context. */
 abstract class Context(val method: Method, val config: Option[Config]) {
 
   lazy val project: String = throw new NotImplementedError("No project defined in context!")
+
+  lazy val genomeBuild: GenomeBuild = throw new NotImplementedError("No genome build defined in context!")
 
   /** Override to provide a valid database connection. */
   lazy val db: Db = throw new NotImplementedError("No DB defined in context!")
